@@ -10,11 +10,11 @@ Check your balance.
 
 ## $work
 
-Earn some money.
+Earn some 💵.
 
 ## $pay user amount
 
-Pay someone else money.
+Pay someone else 💵.
 
 ## $buystock TICKER amount
 
