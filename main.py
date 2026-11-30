@@ -7,12 +7,11 @@ import yfinance as yf
 import json
 import random
 
-STARTBALANCE = 100
-MAX_WORK = 25
-MIN_WORK = 5
-
 load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
+START_BALANCE = os.getenv("START_BALANCE")
+MAX_WORK = os.getenv("MAX_WORK")
+MIN_WORK = os.getenv("MIN_WORK")
 
 handler = logging.FileHandler(filename="discord.log", encoding="utf-8", mode="w")
 
@@ -41,7 +40,7 @@ def savebank(data):
 def start(username):
     bank = loadbank()
     if username not in bank:
-        bank[username] = {"balance": STARTBALANCE}
+        bank[username] = {"balance": START_BALANCE}
         savebank(bank)
 
 @bot.event
@@ -70,7 +69,7 @@ async def balance(ctx):
 
     else:
         start(username)
-        await ctx.reply(f"Welcome, {ctx.author.mention}! Your starting balance is 💵{STARTBALANCE}.")
+        await ctx.reply(f"Welcome, {ctx.author.mention}! Your starting balance is 💵{START_BALANCE}.")
 
 
 
@@ -89,7 +88,7 @@ async def work(ctx):
     if username not in bank:
         start(username)
         bank = loadbank()
-        await ctx.reply(f"Welcome, {ctx.author.mention}! Your starting balance is 💵{STARTBALANCE}.")
+        await ctx.reply(f"Welcome, {ctx.author.mention}! Your starting balance is 💵{START_BALANCE}.")
     
     bank[username]["balance"] += earned
     savebank(bank)
@@ -194,7 +193,7 @@ async def buystock(ctx, ticker, amount):
     if username not in bank:
         start(username)
         bank = loadbank()
-        await ctx.reply(f"Welcome, {ctx.author.mention}! Your starting balance is 💵{STARTBALANCE}.")
+        await ctx.reply(f"Welcome, {ctx.author.mention}! Your starting balance is 💵{START_BALANCE}.")
 
     try:
         price = round(yf.Ticker(ticker).history(period="1d")["Close"].iloc[0], 2)
@@ -240,7 +239,7 @@ async def sellstock(ctx, ticker, amount):
     if username not in bank:
         start(username)
         bank = loadbank()
-        await ctx.reply(f"Welcome, {ctx.author.mention}! Your starting balance is 💵{STARTBALANCE}.")
+        await ctx.reply(f"Welcome, {ctx.author.mention}! Your starting balance is 💵{START_BALANCE}.")
         await ctx.reply("error")
 
     if ticker not in bank[username]:
