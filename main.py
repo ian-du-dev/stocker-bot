@@ -7,25 +7,6 @@ import yfinance as yf
 import json
 import random
 
-"""
-const
-STARTBALANCE
-const
-MAX_WORK
-const
-MIN_WORK
-const
-TOKEN
-const
-handler
-const
-intents
-const
-bot
-const
-BANK_FILE
-"""
-
 STARTBALANCE = 100
 MAX_WORK = 25
 MIN_WORK = 5
