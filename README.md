@@ -4,14 +4,26 @@ Stocker Bot is an economy Discord bot made with Python that lets users buy and s
 
 # Commands
 
-$balance
+## $balance
 
-$work
+Check your balance.
 
-$pay user amount
+## $work
 
-$buystock TICKER amount
+Earn some money.
 
-$sellstock TICKER amount
+## $pay user amount
 
-$price TICKER
+Pay someone else money.
+
+## $buystock TICKER amount
+
+Buy some stock.
+
+## $sellstock TICKER amount
+
+Sell your stock.
+
+## $price TICKER
+
+Check the price of a stock.
